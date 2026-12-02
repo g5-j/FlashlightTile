@@ -111,7 +111,7 @@ class FlashlightTileService : TileService() {
             }
         }
         torchCallback = callback
-        cameraManager.registerTorchCallback(callback, mainExecutor)
+        cameraManager.registerTorchCallback(mainExecutor, callback)
     }
 
     private fun unregisterTorchCallback() {

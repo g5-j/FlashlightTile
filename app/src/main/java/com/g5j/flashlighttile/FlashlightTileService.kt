@@ -65,25 +65,35 @@ class FlashlightTileService : TileService() {
     }
 
     private fun refreshCamera() {
-        cameraId = null
-        cameraAvailable = false
-
         if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            cameraId = null
+            cameraAvailable = false
             torchOn = false
             return
         }
 
         try {
+            var foundId: String? = null
             for (id in cameraManager.cameraIdList) {
                 val characteristics = cameraManager.getCameraCharacteristics(id)
                 val hasFlash = characteristics.get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true
                 val facing = characteristics.get(CameraCharacteristics.LENS_FACING)
                 if (hasFlash && (facing == CameraCharacteristics.LENS_FACING_BACK || facing == null)) {
-                    cameraId = id
-                    cameraAvailable = true
-                    torchOn = false
-                    return
+                    foundId = id
+                    break
                 }
+            }
+
+            if (foundId == null) {
+                cameraId = null
+                cameraAvailable = false
+                torchOn = false
+            } else {
+                if (cameraId != foundId) {
+                    torchOn = false
+                }
+                cameraId = foundId
+                cameraAvailable = true
             }
         } catch (_: CameraAccessException) {
             cameraAvailable = false

@@ -81,7 +81,7 @@ class FlashlightTileService : TileService() {
                 if (hasFlash && (facing == CameraCharacteristics.LENS_FACING_BACK || facing == null)) {
                     cameraId = id
                     cameraAvailable = true
-                    torchOn = cameraManager.getTorchMode(id)
+                    torchOn = false
                     return
                 }
             }

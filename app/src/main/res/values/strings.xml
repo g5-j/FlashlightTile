@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Flashlight Tile</string>
-    <string name="app_description">A simple Quick Settings flashlight switch using Android\\'s official camera torch API.</string>
+    <string name="app_description">A simple Quick Settings flashlight switch using Android\'s official camera torch API.</string>
     <string name="grant_permission">Grant camera permission</string>
     <string name="permission_granted">Camera permission granted. You can now use the Quick Settings tile.</string>
     <string name="permission_required">Camera permission is required before the tile can control the flashlight.</string>
